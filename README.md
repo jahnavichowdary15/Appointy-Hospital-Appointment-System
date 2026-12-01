@@ -77,7 +77,3 @@ The backend defaults to port 4000. Set `VITE_BACKEND_URL` in both React apps to 
 - Use MongoDB Atlas for the production database and configure Cloudinary credentials in the backend service environment.
 - Set the production backend URL as `VITE_BACKEND_URL` in both frontend deployments.
 - Configure CORS to allow only the deployed frontend and admin origins before production.
-
-## Important academic note
-
-This repository is a starting codebase, not a substitute for the team's own work. The team should review, customize, test, document, and understand the implementation, make meaningful commits from each member's GitHub account, and implement at least two demonstrable advanced features required by the course brief.
