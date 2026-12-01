@@ -7,6 +7,8 @@ import { v2 as cloudinary } from "cloudinary";
 import userModel from "../models/userModel.js"
 
 // API for admin login
+
+// API for admin login
 const loginAdmin = async (req, res) => {
     try {
 
@@ -25,6 +27,7 @@ const loginAdmin = async (req, res) => {
     }
 
 }
+
 
 // API for adding Doctor
 const addDoctor = async (req, res) => {
