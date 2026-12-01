@@ -1,79 +1,207 @@
-# Hospital Appointment Booking System
+# Appointy – Hospital Appointment Booking System
 
-A MERN-stack semester project for booking hospital appointments. Patients can find doctors, select an available date and time, and book an appointment online. **Patients pay at the hospital reception before consultation; this application does not collect online payments.** Reception/admin staff record the payment in the admin panel, and doctors can complete an appointment only after payment has been recorded.
+Appointy is a web-based hospital appointment booking system developed using the MERN stack. It provides a convenient platform for patients to explore doctors, check their specialities, and book appointments. It also provides separate portals for administrators and doctors to manage hospital appointment activities.
 
-## User roles
+The system is designed to simplify appointment management and improve coordination between patients, doctors, and hospital reception staff.
 
-- **Patient:** register/login, browse doctors by speciality, view doctor details, book/cancel appointments, manage profile, and view appointment/payment status.
-- **Admin/reception:** log in, add/manage doctors, view appointments, cancel appointments, and mark hospital-reception payments as received.
-- **Doctor:** log in, manage availability and profile, view assigned appointments, and mark an appointment complete after reception has recorded payment.
+## Key Features
 
-## Tech stack
+### Patient Portal
+- Patient registration and login.
+- Browse doctors by medical speciality.
+- View doctor profiles and details.
+- Book appointments by selecting a doctor, date, and available time slot.
+- View booked appointments and their status.
+- Cancel appointments.
+- Manage personal profile information.
 
-- React + Vite (patient frontend and admin/doctor portal)
-- Node.js + Express REST API
-- MongoDB + Mongoose
-- JWT authentication and bcrypt password hashing
-- Cloudinary for profile/doctor image storage
+### Admin Portal
+- Secure admin login.
+- Add and manage doctor information.
+- View and manage patient appointments.
+- Cancel appointments when required.
+- Update appointment payment status after receiving payment at the hospital.
 
-## Appointment and payment workflow
+### Doctor Portal
+- Secure doctor login.
+- View assigned appointments.
+- Manage doctor profile and availability.
+- View appointment details.
+- Mark appointments as completed after payment has been confirmed by reception.
 
-1. A patient selects a doctor, date, and available time slot.
-2. The backend creates the appointment with `payment: false` (payment pending).
-3. The patient visits the hospital and pays at reception before consultation.
-4. Admin/reception marks the appointment as paid in the admin appointments page.
-5. The doctor can mark the appointment completed only after it is paid.
+## Payment Workflow
 
-There is no Razorpay/Stripe integration and no online checkout. The `payment` field is a status flag only; it does not process or transfer money.
+Appointy follows an offline hospital payment process.
 
-## Project structure
+1. The patient selects a doctor and books an available appointment slot.
+2. The appointment is initially recorded with payment pending.
+3. The patient visits the hospital and pays at the reception counter.
+4. The admin or reception staff updates the payment status through the admin portal.
+5. Once payment is recorded, the doctor can mark the appointment as completed.
+
+**Note:** This project does not currently process online payments. It does not use Razorpay or Stripe. The payment status in the application is used only to track whether payment has been received at the hospital.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend user interfaces |
+| Vite | Frontend development and build tool |
+| Node.js | Backend runtime |
+| Express.js | Backend API and server |
+| MongoDB | Database |
+| Mongoose | MongoDB object modelling |
+| JWT | User authentication |
+| bcrypt | Password hashing |
+| Cloudinary | Doctor and profile image storage |
+| Tailwind CSS | Frontend styling |
+
+## Project Structure
 
 ```text
 Appointy-master/
-├── frontend/   # Patient React application
-├── admin/      # Admin and doctor React portal
-└── backend/    # Express API, models, controllers and routes
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── admin/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+└── backend/
+    ├── config/
+    ├── controllers/
+    ├── models/
+    ├── routes/
+    ├── middleware/
+    └── package.json
 ```
 
-## Local setup
+### Folder Description
 
-### 1. Requirements
+- **frontend:** Patient-facing React application.
+- **admin:** Admin and doctor portal built with React.
+- **backend:** Express server, API routes, controllers, database models, and backend configuration.
 
-- Node.js (LTS) and npm
-- MongoDB Atlas account or local MongoDB
-- Cloudinary account (used for uploaded doctor/profile images)
+## Installation and Setup
 
-### 2. Configure environment files
+### Prerequisites
 
-Copy each `.env.example` to `.env` in its respective folder and enter your own values. Never commit `.env` files.
+Make sure the following are installed:
 
-### 3. Install dependencies
+- Node.js (LTS version recommended)
+- npm
+- MongoDB Atlas account or local MongoDB installation
+- Cloudinary account for image storage
+
+### Step 1: Clone the Repository
 
 ```bash
-cd backend && npm install
-cd ../frontend && npm install
-cd ../admin && npm install
+git clone YOUR_REPOSITORY_URL
 ```
 
-### 4. Run the applications in separate terminals
+Navigate into the project folder:
 
 ```bash
-# Terminal 1
-cd backend && npm run server
-
-# Terminal 2
-cd frontend && npm run dev
-
-# Terminal 3
-cd admin && npm run dev
+cd Appointy-master
 ```
 
-The backend defaults to port 4000. Set `VITE_BACKEND_URL` in both React apps to the backend URL.
+### Step 2: Install Backend Dependencies
+
+```bash
+cd backend
+npm install
+```
+
+### Step 3: Install Patient Frontend Dependencies
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+### Step 4: Install Admin Frontend Dependencies
+
+Open another terminal:
+
+```bash
+cd admin
+npm install
+```
+
+### Step 5: Configure Environment Variables
+
+Create the required `.env` files in the respective project folders.
+
+Configure the necessary values for:
+
+- MongoDB connection.
+- JWT authentication secret.
+- Cloudinary credentials.
+- Backend port.
+- Backend API URL in the frontend applications.
+
+Set `VITE_BACKEND_URL` in both frontend applications to point to the backend API.
+
+Use your own credentials and never upload private `.env` files to a public repository.
+
+### Step 6: Run the Application
+
+Run each application in a separate terminal.
+
+**Backend:**
+
+```bash
+cd backend
+npm run server
+```
+
+**Patient Frontend:**
+
+```bash
+cd frontend
+npm run dev
+```
+
+**Admin and Doctor Portal:**
+
+```bash
+cd admin
+npm run dev
+```
+
+Open the local URLs displayed by Vite in your browser.
 
 ## Deployment
 
-- Deploy `backend` as a Node web service (for example Render).
-- Deploy `frontend` and `admin` as separate Vite projects (for example Vercel).
-- Use MongoDB Atlas for the production database and configure Cloudinary credentials in the backend service environment.
-- Set the production backend URL as `VITE_BACKEND_URL` in both frontend deployments.
-- Configure CORS to allow only the deployed frontend and admin origins before production.
+The project can be deployed using the following services:
+
+- **Backend:** Render
+- **Patient Frontend:** Vercel
+- **Admin and Doctor Portal:** Vercel
+- **Database:** MongoDB Atlas
+- **Image Storage:** Cloudinary
+
+For production deployment, configure the backend URL, environment variables, and CORS settings correctly.
+
+## Security Considerations
+
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Environment variables for sensitive credentials.
+- Backend API protection through authentication and authorization.
+- CORS configuration for frontend access.
+
+## Project Purpose
+
+The purpose of Appointy is to provide a simple and organized digital system for managing hospital appointments. It brings patients, doctors, and administrative staff together through separate interfaces and helps reduce manual appointment-management work.
+
+## Acknowledgements
+
+This project was developed as a semester project using the MERN stack. Existing learning resources and reference implementations were used during development. The project was adapted and modified to support its current requirements and functionality.
+
