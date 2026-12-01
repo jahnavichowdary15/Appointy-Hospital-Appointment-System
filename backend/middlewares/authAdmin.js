@@ -1,39 +1,21 @@
+import jwt from "jsonwebtoken"
 
-import jwt from "jsonwebtoken";
-
+// admin authentication middleware
 const authAdmin = async (req, res, next) => {
     try {
-        const token = req.headers.atoken;
-
-        if (!token) {
-            return res.status(401).json({
-                success: false,
-                message: "Admin token missing. Please login again."
-            });
+        const { atoken } = req.headers
+        if (!atoken) {
+            return res.json({ success: false, message: 'Not Authorized Login Again' })
         }
-
-        const decoded = jwt.verify(
-            token,
-            process.env.JWT_SECRET
-        );
-
-        if (decoded.role !== "admin") {
-            return res.status(403).json({
-                success: false,
-                message: "Admin access required"
-            });
+        const token_decode = jwt.verify(atoken, process.env.JWT_SECRET)
+        if (token_decode !== process.env.ADMIN_EMAIL + process.env.ADMIN_PASSWORD) {
+            return res.json({ success: false, message: 'Not Authorized Login Again' })
         }
-
-        next();
-
+        next()
     } catch (error) {
-        console.error("Admin Authentication Error:", error.message);
-
-        return res.status(401).json({
-            success: false,
-            message: "Invalid or expired admin session. Please login again."
-        });
+        console.log(error)
+        res.json({ success: false, message: error.message })
     }
-};
+}
 
 export default authAdmin;

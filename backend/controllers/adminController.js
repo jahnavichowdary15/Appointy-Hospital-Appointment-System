@@ -7,63 +7,24 @@ import { v2 as cloudinary } from "cloudinary";
 import userModel from "../models/userModel.js"
 
 // API for admin login
-
 const loginAdmin = async (req, res) => {
     try {
-        const submittedEmail = String(req.body.email || '')
-            .trim()
-            .toLowerCase();
 
-        const submittedPassword = String(req.body.password || '');
+        const { email, password } = req.body
 
-        const adminEmail = String(process.env.ADMIN_EMAIL || '')
-            .trim()
-            .toLowerCase();
-
-        const adminPassword = String(process.env.ADMIN_PASSWORD || '').trim();
-
-        if (!adminEmail || !adminPassword || !process.env.JWT_SECRET) {
-            console.error('Admin environment configuration is missing');
-
-            return res.status(500).json({
-                success: false,
-                message: 'Admin authentication is not configured'
-            });
+        if (email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD) {
+            const token = jwt.sign(email + password, process.env.JWT_SECRET)
+            res.json({ success: true, token })
+        } else {
+            res.json({ success: false, message: "Invalid credentials" })
         }
-
-        if (
-            submittedEmail !== adminEmail ||
-            submittedPassword !== adminPassword
-        ) {
-            return res.status(401).json({
-                success: false,
-                message: 'Invalid admin credentials'
-            });
-        }
-
-        // Generate an admin-specific JWT
-        const token = jwt.sign(
-            { role: 'admin' },
-            process.env.JWT_SECRET,
-            { expiresIn: '1d' }
-        );
-
-        return res.status(200).json({
-            success: true,
-            token,
-            message: 'Admin login successful'
-        });
 
     } catch (error) {
-        console.error('Admin Login Error:', error);
-
-        return res.status(500).json({
-            success: false,
-            message: 'Unable to process admin login'
-        });
+        console.log(error)
+        res.json({ success: false, message: error.message })
     }
-};
 
+}
 
 // API for adding Doctor
 const addDoctor = async (req, res) => {
