@@ -23,7 +23,7 @@ const Contact = () => {
       jahnavichowdary180@gmail.com
       pavanivankayala169@gmail.com
       nishikajain2211@gmail.com
-      
+
     </a>
   </div>
 
