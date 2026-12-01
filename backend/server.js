@@ -30,10 +30,9 @@ const allowedOrigins = (
     .filter(Boolean);
 
 // CORS configuration
+
 const corsOptions = {
     origin: (origin, callback) => {
-        // Allow requests without an Origin header
-        // such as Postman and server-to-server requests.
         if (!origin || allowedOrigins.includes(origin)) {
             return callback(null, true);
         }
@@ -45,8 +44,15 @@ const corsOptions = {
 
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
 
-    allowedHeaders: ['Content-Type', 'Authorization']
+    allowedHeaders: [
+        'Content-Type',
+        'Authorization',
+        'token',
+        'atoken',
+        'dtoken'
+    ]
 };
+
 
 // Security middleware
 app.use(helmet());
