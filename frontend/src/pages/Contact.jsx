@@ -21,6 +21,9 @@ const Contact = () => {
       className="inline-block mt-4 text-primary font-medium underline break-all"
     >
       jahnavichowdary180@gmail.com
+      pavanivankayala169@gmail.com
+      nishikajain2211@gmail.com
+      
     </a>
   </div>
 
