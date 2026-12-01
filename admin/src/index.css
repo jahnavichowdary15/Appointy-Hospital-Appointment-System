@@ -11,129 +11,106 @@
     @apply hidden
 }
 
-/* ===================================
-   APPOINTY ADMIN AND DOCTOR DARK THEME
-=================================== */
 
-html {
-  color-scheme: light;
-}
+/* =====================================
+   APPOINTY ADMIN + DOCTOR DARK MODE FIX
+===================================== */
 
-html.dark {
-  color-scheme: dark;
-}
-
-html.dark body {
-  background-color: #111827;
-  color: #f9fafb;
-}
-
+html.dark body,
 html.dark #root {
-  background-color: #111827;
+  background-color: #111827 !important;
+  color: #f9fafb !important;
   min-height: 100vh;
 }
 
-/* Main backgrounds */
-
-html.dark .bg-white {
+/* Main dashboard backgrounds */
+html.dark [class~="bg-white"] {
   background-color: #1f2937 !important;
 }
 
-html.dark .bg-gray-50 {
+html.dark [class~="bg-gray-50"],
+html.dark [class~="bg-[#F8F9FD]"] {
   background-color: #111827 !important;
 }
 
-html.dark .bg-gray-100 {
+html.dark [class~="bg-gray-100"] {
   background-color: #374151 !important;
 }
 
-html.dark .bg-\[\#F8F9FD\] {
-  background-color: #111827 !important;
-}
-
-html.dark .bg-\[\#F2F3FF\] {
+html.dark [class~="bg-[#F2F3FF]"],
+html.dark [class~="bg-[#EAEFFF]"] {
   background-color: #263449 !important;
 }
 
-html.dark .bg-\[\#EAEFFF\] {
-  background-color: #263449 !important;
-}
-
-/* Text */
-
-html.dark .text-black,
-html.dark .text-gray-800,
-html.dark .text-gray-900,
-html.dark .text-\[\#262626\],
-html.dark .text-\[\#515151\] {
+/* Text colors */
+html.dark [class~="text-black"],
+html.dark [class~="text-[#515151]"],
+html.dark [class~="text-[#262626]"],
+html.dark [class~="text-gray-800"],
+html.dark [class~="text-gray-900"] {
   color: #f9fafb !important;
 }
 
-html.dark .text-gray-600,
-html.dark .text-gray-500,
-html.dark .text-gray-400 {
+html.dark [class~="text-gray-600"],
+html.dark [class~="text-gray-500"],
+html.dark [class~="text-gray-400"] {
   color: #cbd5e1 !important;
 }
 
 /* Borders */
-
-html.dark .border-gray-100,
-html.dark .border-gray-200,
-html.dark .border-gray-300,
-html.dark .border-\[\#DADADA\],
-html.dark .border-\[\#C9D8FF\] {
+html.dark [class~="border"],
+html.dark [class~="border-gray-100"],
+html.dark [class~="border-gray-200"],
+html.dark [class~="border-gray-300"] {
   border-color: #4b5563 !important;
 }
 
-/* Form elements */
-
+/* Inputs, dropdowns and text areas */
 html.dark input,
 html.dark textarea,
 html.dark select {
-  background-color: #374151;
-  color: #f9fafb;
-  border-color: #6b7280;
+  background-color: #374151 !important;
+  color: #f9fafb !important;
+  border-color: #6b7280 !important;
 }
 
 html.dark input::placeholder,
 html.dark textarea::placeholder {
-  color: #9ca3af;
+  color: #9ca3af !important;
 }
 
 /* Tables */
+html.dark table,
+html.dark tr,
+html.dark td,
+html.dark th {
+  color: #f9fafb;
+  border-color: #4b5563 !important;
+}
 
-html.dark table {
+/* Sidebar */
+html.dark aside,
+html.dark nav {
+  background-color: #1f2937;
   color: #f9fafb;
 }
 
-html.dark th,
-html.dark td {
-  border-color: #4b5563;
+/* Hover backgrounds */
+html.dark [class~="hover:bg-gray-100"]:hover {
+  background-color: #374151 !important;
 }
 
-/* Cards */
-
-html.dark .shadow,
-html.dark .shadow-sm,
-html.dark .shadow-md,
-html.dark .shadow-lg {
-  --tw-shadow-color: rgb(0 0 0 / 0.25);
-}
-
-/* Smooth transitions */
-
+/* Smooth theme transition */
 body,
+#root,
 div,
 section,
 nav,
-header,
-footer,
 button,
 input,
-textarea,
-select {
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+select,
+textarea {
+  transition: background-color 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease;
 }
