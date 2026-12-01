@@ -134,12 +134,33 @@ const AddDoctor = () => {
             <div className='flex-1 flex flex-col gap-1'>
               <p>Speciality</p>
               <select onChange={e => setSpeciality(e.target.value)} value={speciality} className='border rounded px-2 py-2'>
-                <option value="General physician">General physician</option>
-                <option value="Gynecologist">Gynecologist</option>
-                <option value="Dermatologist">Dermatologist</option>
-                <option value="Pediatricians">Pediatricians</option>
-                <option value="Neurologist">Neurologist</option>
-                <option value="Gastroenterologist">Gastroenterologist</option>
+               
+<option value="General physician">General physician</option>
+<option value="Gynecologist">Gynecologist</option>
+<option value="Dermatologist">Dermatologist</option>
+<option value="Pediatricians">Pediatricians</option>
+<option value="Neurologist">Neurologist</option>
+<option value="Gastroenterologist">Gastroenterologist</option>
+<option value="Cardiologist">Cardiologist</option>
+<option value="Orthopedist">Orthopedist</option>
+<option value="ENT Specialist">ENT Specialist</option>
+<option value="Ophthalmologist">Ophthalmologist</option>
+<option value="Psychiatrist">Psychiatrist</option>
+<option value="Dentist">Dentist</option>
+<option value="Urologist">Urologist</option>
+<option value="Endocrinologist">Endocrinologist</option>
+<option value="Oncologist">Oncologist</option>
+<option value="Pulmonologist">Pulmonologist</option>
+<option value="Nephrologist">Nephrologist</option>
+<option value="Rheumatologist">Rheumatologist</option>
+<option value="Hematologist">Hematologist</option>
+<option value="General Surgeon">General Surgeon</option>
+<option value="Neurosurgeon">Neurosurgeon</option>
+<option value="Cardiothoracic Surgeon">Cardiothoracic Surgeon</option>
+<option value="Physiotherapist">Physiotherapist</option>
+<option value="Radiologist">Radiologist</option>
+<option value="Anesthesiologist">Anesthesiologist</option>
+
               </select>
             </div>
 
