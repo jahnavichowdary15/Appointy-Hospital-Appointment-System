@@ -57,12 +57,6 @@ const Footer = () => {
 
       </div>
 
-      {/* Bottom Footer */}
-      <hr className="border-gray-300" />
-
-      <p className="py-4 text-sm text-center text-gray-600">
-        © {new Date().getFullYear()} Appointy — All Rights Reserved.
-      </p>
 
     </div>
   );
