@@ -10,6 +10,7 @@ const doctorSchema = new mongoose.Schema({
     experience: { type: String, required: true },
     about: { type: String, required: true },
     available: { type: Boolean, default: true },
+    isArchived: { type: Boolean, default: false },
     fees: { type: Number, required: true },
     slots_booked: { type: Object, default: {} },
     address: { type: Object, required: true },

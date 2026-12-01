@@ -133,10 +133,68 @@ const markAppointmentPaid = async (req, res) => {
     }
 };
 
+// Archive a doctor without deleting appointment history
+const archiveDoctor = async (req, res) => {
+    try {
+        const { docId } = req.body;
+
+        if (!docId) {
+            return res.status(400).json({
+                success: false,
+                message: "Doctor ID is required"
+            });
+        }
+    
+        const doctor = await doctorModel.findById(docId);
+
+        if (!doctor) {
+            return res.status(404).json({
+                success: false,
+                message: "Doctor not found"
+            });
+        }
+
+        // Protect appointments that are not yet completed or cancelled
+        const activeAppointment = await appointmentModel.findOne({
+            docId: String(docId),
+            cancelled: false,
+            isCompleted: false
+        });
+
+        if (activeAppointment) {
+            return res.status(409).json({
+                success: false,
+                message: "This doctor has an active appointment. Complete or cancel it before removing the doctor."
+            });
+        }
+
+        doctor.isArchived = true;
+        doctor.available = false;
+
+        await doctor.save();
+
+        return res.json({
+            success: true,
+            message: "Doctor removed from the active doctor list successfully"
+        });
+
+    } catch (error) {
+        console.error("Archive Doctor Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to remove doctor"
+        });
+    }
+};
+
+
 const allDoctors = async (req, res) => {
     try {
 
-        const doctors = await doctorModel.find({}).select('-password')
+       const doctors = await doctorModel
+    .find({ isArchived: { $ne: true } })
+    .select('-password');
         res.json({ success: true, doctors })
 
     } catch (error) {
@@ -181,6 +239,13 @@ const adminDashboard = async (req, res) => {
         res.json({ success: false, message: error.message })
     }
 }
-
-
-export {loginAdmin, addDoctor, allDoctors, appointmentsAdmin, appointmentCancel, adminDashboard, markAppointmentPaid}
+export {
+    loginAdmin,
+    addDoctor,
+    allDoctors,
+    appointmentsAdmin,
+    appointmentCancel,
+    adminDashboard,
+    markAppointmentPaid,
+    archiveDoctor
+};

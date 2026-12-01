@@ -2,12 +2,14 @@ import React, { useContext, useState } from 'react'
 import { assets } from '../assets/assets'
 import { NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
+import { useTheme } from '../context/ThemeContext';
 
 const Navbar = () => {
   const navigate = useNavigate()
   const location = useLocation()
   const [showMenu, setShowMenu] = useState(false)
   const { token, setToken, userData } = useContext(AppContext)
+  const { theme, toggleTheme } = useTheme();
 
   const logout = () => {
     localStorage.removeItem('token')
@@ -42,6 +44,16 @@ const Navbar = () => {
       </ul>
 
       <div className='flex items-center gap-4'>
+      
+<button
+  type="button"
+  onClick={toggleTheme}
+  title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+  aria-label="Toggle dark and light theme"
+  className="border border-gray-300 rounded-full px-3 py-2 text-sm transition-all"
+>
+  {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
+</button>
 
         {/* ✅ Admin Panel Button - show only on home page  */}
         {location.pathname === '/' && (

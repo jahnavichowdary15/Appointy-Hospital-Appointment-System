@@ -18,3 +18,140 @@
 ::-webkit-scrollbar {
     @apply hidden
 }
+
+/* ===================================
+   APPOINTY PATIENT DARK THEME
+=================================== */
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+html.dark #root {
+  background-color: #111827;
+  min-height: 100vh;
+}
+
+/* Backgrounds */
+
+html.dark .bg-white {
+  background-color: #1f2937 !important;
+}
+
+html.dark .bg-gray-50 {
+  background-color: #111827 !important;
+}
+
+html.dark .bg-gray-100 {
+  background-color: #374151 !important;
+}
+
+html.dark .bg-stone-100 {
+  background-color: #374151 !important;
+}
+
+html.dark .bg-\[\#EAEFFF\] {
+  background-color: #263449 !important;
+}
+
+html.dark .bg-\[\#E2E5FF\] {
+  background-color: #303957 !important;
+}
+
+html.dark .bg-primary {
+  background-color: #1f2937 !important;
+}
+
+/* Text */
+
+html.dark .text-black,
+html.dark .text-gray-800,
+html.dark .text-gray-900,
+html.dark .text-\[\#262626\] {
+  color: #f9fafb !important;
+}
+
+html.dark .text-gray-600,
+html.dark .text-gray-500,
+html.dark .text-gray-400,
+html.dark .text-\[\#5C5C5C\] {
+  color: #cbd5e1 !important;
+}
+
+/* Borders */
+
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-300,
+html.dark .border-\[\#DADADA\],
+html.dark .border-\[\#C9D8FF\] {
+  border-color: #4b5563 !important;
+}
+
+/* Inputs */
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #374151;
+  color: #f9fafb;
+  border-color: #6b7280;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #9ca3af;
+}
+
+/* Cards and panels */
+
+html.dark .shadow,
+html.dark .shadow-md,
+html.dark .shadow-lg,
+html.dark .shadow-sm {
+  --tw-shadow-color: rgb(0 0 0 / 0.25);
+}
+
+/* Tables */
+
+html.dark table {
+  color: #f9fafb;
+}
+
+html.dark th,
+html.dark td {
+  border-color: #4b5563;
+}
+
+/* Links */
+
+html.dark a {
+  color: inherit;
+}
+
+/* Smooth transition */
+
+body,
+div,
+section,
+nav,
+header,
+footer,
+button,
+input,
+textarea,
+select {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}

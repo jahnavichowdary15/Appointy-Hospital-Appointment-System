@@ -4,6 +4,7 @@ import axios from 'axios'
 import { DoctorContext } from '../context/DoctorContext'
 import { AdminContext } from '../context/AdminContext'
 import { toast } from 'react-toastify'
+import { useTheme } from '../context/ThemeContext';
 
 const Login = () => {
 
@@ -11,6 +12,7 @@ const Login = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
+  const { theme, toggleTheme } = useTheme();
 
   const backendUrl = (
     import.meta.env.VITE_BACKEND_URL || ''
@@ -28,7 +30,7 @@ const Login = () => {
       toast.error('Backend URL is not configured. Check admin/.env')
       return
     }
-
+  
     const loginRole = state
     setLoading(true)
 
@@ -102,7 +104,17 @@ const Login = () => {
     setPassword('')
   }
 
-  return (
+ return (
+  <>
+    <button
+      type="button"
+      onClick={toggleTheme}
+      title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+      aria-label="Toggle dark and light theme"
+      className="fixed top-5 right-5 z-50 border border-gray-300 dark:border-gray-600 rounded-full px-4 py-2 text-sm"
+    >
+      {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
+    </button>
 
     <form
       onSubmit={onSubmitHandler}
@@ -181,7 +193,8 @@ const Login = () => {
 
       </div>
 
-    </form>
+        </form>
+  </>
   )
 }
 

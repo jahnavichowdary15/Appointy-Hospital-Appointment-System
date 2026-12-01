@@ -20,7 +20,12 @@ const loginDoctor = async (req, res) => {
         message: 'Email and password are required'
       });
     }
-
+    if (doctor && doctor.isArchived) {
+    return res.status(401).json({
+        success: false,
+        message: "This doctor account is no longer active."
+    });
+}
     // Match email while ignoring uppercase letters
     // and accidental spaces stored in MongoDB.
     const doctor = await doctorModel.findOne({
@@ -188,11 +193,16 @@ const appointmentComplete = async (req, res) => {
 
 
 // Get all doctors for patient frontend
+
 const doctorList = async (req, res) => {
   try {
-    const doctors = await doctorModel
-      .find({})
-      .select("-password -email");
+    // Only show doctors who are marked as available.
+   const doctors = await doctorModel
+    .find({
+        available: true,
+        isArchived: { $ne: true }
+    })
+    .select("-password -email");
 
     return res.json({
       success: true,
@@ -200,14 +210,15 @@ const doctorList = async (req, res) => {
     });
 
   } catch (error) {
-    console.error(error);
+    console.error("Doctor List Error:", error);
 
     return res.status(500).json({
       success: false,
-      message: error.message
+      message: "Unable to fetch doctors"
     });
   }
 };
+
 
 
 // Toggle doctor's availability
