@@ -16,6 +16,10 @@ import userRouter from './routes/userRoute.js';
 const app = express();
 const port = process.env.PORT || 4000;
 
+// Trust Render's reverse proxy
+// Required for express-rate-limit to identify client IPs correctly.
+app.set('trust proxy', 1);
+
 // Connect database and Cloudinary
 connectDB();
 connectCloudinary();
@@ -30,7 +34,6 @@ const allowedOrigins = (
     .filter(Boolean);
 
 // CORS configuration
-
 const corsOptions = {
     origin: (origin, callback) => {
         if (!origin || allowedOrigins.includes(origin)) {
@@ -53,10 +56,8 @@ const corsOptions = {
     ]
 };
 
-
 // Security middleware
 app.use(helmet());
-
 app.use(cors(corsOptions));
 
 // Request body parsing

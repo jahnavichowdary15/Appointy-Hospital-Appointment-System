@@ -5,35 +5,25 @@ import doctorModel from "../models/doctorModel.js";
 import appointmentModel from "../models/appointmentModel.js";
 
 // Doctor login
-
 const loginDoctor = async (req, res) => {
   try {
-    const email = String(req.body.email || '')
-      .trim()
-      .toLowerCase();
-
-    const password = String(req.body.password || '');
+    const email = String(req.body.email || "").trim().toLowerCase();
+    const password = String(req.body.password || "");
 
     if (!email || !password) {
       return res.status(400).json({
         success: false,
-        message: 'Email and password are required'
+        message: "Email and password are required"
       });
     }
-    if (doctor && doctor.isArchived) {
-    return res.status(401).json({
-        success: false,
-        message: "This doctor account is no longer active."
-    });
-}
-    // Match email while ignoring uppercase letters
-    // and accidental spaces stored in MongoDB.
+
+    // Find doctor by email
     const doctor = await doctorModel.findOne({
       $expr: {
         $eq: [
           {
             $toLower: {
-              $trim: { input: '$email' }
+              $trim: { input: "$email" }
             }
           },
           email
@@ -41,25 +31,38 @@ const loginDoctor = async (req, res) => {
       }
     });
 
+    // Check whether doctor exists
     if (!doctor) {
       return res.status(401).json({
         success: false,
-        message: 'Doctor account not found. Check registered email.'
+        message: "Doctor account not found. Check registered email."
       });
     }
 
-    const isMatch = await bcrypt.compare(
-      password,
-      doctor.password
-    );
+    // Check whether doctor account is archived
+    if (doctor.isArchived) {
+      return res.status(401).json({
+        success: false,
+        message: "This doctor account is no longer active."
+      });
+    }
+
+    // Verify password
+    const isMatch = await bcrypt.compare(password, doctor.password);
 
     if (!isMatch) {
       return res.status(401).json({
         success: false,
-        message: 'Incorrect doctor password.'
+        message: "Incorrect doctor password."
       });
     }
 
+    // Check JWT secret
+    if (!process.env.JWT_SECRET) {
+      throw new Error("JWT_SECRET is not configured");
+    }
+
+    // Generate JWT token
     const token = jwt.sign(
       { id: doctor._id },
       process.env.JWT_SECRET
@@ -68,26 +71,24 @@ const loginDoctor = async (req, res) => {
     return res.json({
       success: true,
       token,
-      message: 'Doctor login successful'
+      message: "Doctor login successful"
     });
 
   } catch (error) {
-    console.error('Doctor login error:', error);
+    console.error("Doctor login error:", error);
 
     return res.status(500).json({
       success: false,
-      message: 'Doctor login failed'
+      message: "Doctor login failed"
     });
   }
 };
-
 
 
 // Get doctor's appointments
 const appointmentsDoctor = async (req, res) => {
   try {
     const docId = req.user.id;
-
     const appointments = await appointmentModel.find({ docId });
 
     return res.json({
@@ -193,16 +194,14 @@ const appointmentComplete = async (req, res) => {
 
 
 // Get all doctors for patient frontend
-
 const doctorList = async (req, res) => {
   try {
-    // Only show doctors who are marked as available.
-   const doctors = await doctorModel
-    .find({
+    const doctors = await doctorModel
+      .find({
         available: true,
         isArchived: { $ne: true }
-    })
-    .select("-password -email");
+      })
+      .select("-password -email");
 
     return res.json({
       success: true,
@@ -218,7 +217,6 @@ const doctorList = async (req, res) => {
     });
   }
 };
-
 
 
 // Toggle doctor's availability
@@ -243,7 +241,6 @@ const changeAvailability = async (req, res) => {
     }
 
     doctor.available = !doctor.available;
-
     await doctor.save();
 
     return res.json({
@@ -320,7 +317,6 @@ const updateDoctorProfile = async (req, res) => {
 const doctorDashboard = async (req, res) => {
   try {
     const docId = req.user.id;
-
     const appointments = await appointmentModel.find({ docId });
 
     let earnings = 0;
@@ -357,8 +353,7 @@ const doctorDashboard = async (req, res) => {
 };
 
 
-// IMPORTANT: Keep all these exports.
-// adminRoute.js and doctorRoute.js depend on them.
+// Export all controller functions
 export {
   loginDoctor,
   appointmentsDoctor,
