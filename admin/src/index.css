@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*{
+    font-family: Outfit;
+}
+
+::-webkit-scrollbar{
+    @apply hidden
+}
+
+
+/* =====================================
+   DOCTORCARE ADMIN + DOCTOR DARK MODE FIX
+===================================== */
+
+html.dark body,
+html.dark #root {
+  background-color: #111827 !important;
+  color: #f9fafb !important;
+  min-height: 100vh;
+}
+
+/* Main dashboard backgrounds */
+html.dark [class~="bg-white"] {
+  background-color: #1f2937 !important;
+}
+
+html.dark [class~="bg-gray-50"],
+html.dark [class~="bg-[#F8F9FD]"] {
+  background-color: #111827 !important;
+}
+
+html.dark [class~="bg-gray-100"] {
+  background-color: #374151 !important;
+}
+
+html.dark [class~="bg-[#F2F3FF]"],
+html.dark [class~="bg-[#EAEFFF]"] {
+  background-color: #263449 !important;
+}
+
+/* Text colors */
+html.dark [class~="text-black"],
+html.dark [class~="text-[#515151]"],
+html.dark [class~="text-[#262626]"],
+html.dark [class~="text-gray-800"],
+html.dark [class~="text-gray-900"] {
+  color: #f9fafb !important;
+}
+
+html.dark [class~="text-gray-600"],
+html.dark [class~="text-gray-500"],
+html.dark [class~="text-gray-400"] {
+  color: #cbd5e1 !important;
+}
+
+/* Borders */
+html.dark [class~="border"],
+html.dark [class~="border-gray-100"],
+html.dark [class~="border-gray-200"],
+html.dark [class~="border-gray-300"] {
+  border-color: #4b5563 !important;
+}
+
+/* Inputs, dropdowns and text areas */
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #374151 !important;
+  color: #f9fafb !important;
+  border-color: #6b7280 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Tables */
+html.dark table,
+html.dark tr,
+html.dark td,
+html.dark th {
+  color: #f9fafb;
+  border-color: #4b5563 !important;
+}
+
+/* Sidebar */
+html.dark aside,
+html.dark nav {
+  background-color: #1f2937;
+  color: #f9fafb;
+}
+
+/* Hover backgrounds */
+html.dark [class~="hover:bg-gray-100"]:hover {
+  background-color: #374151 !important;
+}
+
+/* Smooth theme transition */
+body,
+#root,
+div,
+section,
+nav,
+button,
+input,
+select,
+textarea {
+  transition: background-color 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease;
+}
