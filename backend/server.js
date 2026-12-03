@@ -18,7 +18,6 @@ const app = express();
 const port = process.env.PORT || 4000;
 
 // Trust Render's reverse proxy
-// Required for express-rate-limit to identify client IPs correctly.
 app.set('trust proxy', 1);
 
 // Connect database and Cloudinary
@@ -28,22 +27,28 @@ connectCloudinary();
 // Allowed frontend origins
 const allowedOrigins = (
     process.env.ALLOWED_ORIGINS ||
-    'http://localhost:5173,http://localhost:5174'
+    'http://localhost:5173,http://localhost:5174,https://appointy-hospital-appointment-syste.vercel.app'
 )
     .split(',')
-    .map(origin => origin.trim())
+    .map(origin => origin.trim().replace(/\/$/, ''))
     .filter(Boolean);
 
 // CORS configuration
 const corsOptions = {
     origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin)) {
+        // Allow requests without an Origin header
+        if (!origin) {
             return callback(null, true);
         }
 
-        return callback(
-            new Error('This origin is not allowed by CORS')
-        );
+        const normalizedOrigin = origin.replace(/\/$/, '');
+
+        if (allowedOrigins.includes(normalizedOrigin)) {
+            return callback(null, true);
+        }
+
+        console.error('CORS blocked origin:', origin);
+        return callback(new Error('This origin is not allowed by CORS'));
     },
 
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
@@ -54,11 +59,16 @@ const corsOptions = {
         'token',
         'atoken',
         'dtoken'
-    ]
+    ],
+
+    credentials: true,
+    optionsSuccessStatus: 204
 };
 
 // Security middleware
 app.use(helmet());
+
+// CORS middleware must run before API routes
 app.use(cors(corsOptions));
 
 // Request body parsing
@@ -96,7 +106,9 @@ app.use((error, req, res, next) => {
 
     return res.status(500).json({
         success: false,
-        message: 'Internal server error'
+        message: error.message === 'This origin is not allowed by CORS'
+            ? 'Frontend origin is not allowed by CORS'
+            : 'Internal server error'
     });
 });
 
