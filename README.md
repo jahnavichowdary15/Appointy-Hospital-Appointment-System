@@ -1,6 +1,3 @@
-## Live Demo
-- Admin Dashboard:appointy-admin-five.vercel.app
-
 # Hospital Appointment Booking System
 
 A MERN-stack semester project for booking hospital appointments. Patients can find doctors, select an available date and time, and book an appointment online. **Patients pay at the hospital reception before consultation; this application does not collect online payments.** Reception/admin staff record the payment in the admin panel, and doctors can complete an appointment only after payment has been recorded.
